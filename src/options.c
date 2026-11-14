@@ -226,7 +226,7 @@ static void option_mtu(const char *arg) {
 /** Handles the --bind option */
 static void option_bind(const char *arg) {
 	long l = 0;
-	char *charptr;
+	const char *charptr;
 	char *endptr;
 	char *addrstr;
 	unsigned flags = 0;
