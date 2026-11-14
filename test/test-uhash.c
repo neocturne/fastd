@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-2-Clause
 /*
-  Copyright (c) Matthias Schiffer <mschiffer@universe-factory.net>
+  Copyright (c) Nora Schiffer <neocturne@universe-factory.net>
   All rights reserved.
 */
 
