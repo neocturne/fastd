@@ -280,11 +280,10 @@ void fastd_handshake_send_free(
 	const fastd_socket_t *sock, const fastd_peer_address_t *local_addr, const fastd_peer_address_t *remote_addr,
 	fastd_peer_t *peer, fastd_buffer_t *buffer, unsigned flags) {
 
-	/* For the initial handshake, we send two handshakes: one for old
-	 * and one for new fastd versions */
-
-	if (flags == FLAG_INITIAL || !(flags & FLAG_L2TP_SUPPORT))
-		fastd_send(sock, local_addr, remote_addr, peer, buffer, 0);
+	/* For the initial handshake, we send two handshakes: one for new
+	 * and one for old fastd versions. The L2TP-compatible handshake is
+	 * sent first, so new peers can process it without waiting for the
+	 * legacy one (which they ignore anyways). */
 
 	if (flags == FLAG_INITIAL || (flags & FLAG_L2TP_SUPPORT)) {
 		const fastd_control_packet_t header = {
@@ -295,7 +294,12 @@ void fastd_handshake_send_free(
 		fastd_buffer_push_from(buffer, &header, sizeof(header));
 
 		fastd_send(sock, local_addr, remote_addr, peer, buffer, 0);
+
+		fastd_buffer_pull(buffer, sizeof(header));
 	}
+
+	if (flags == FLAG_INITIAL || !(flags & FLAG_L2TP_SUPPORT))
+		fastd_send(sock, local_addr, remote_addr, peer, buffer, 0);
 
 	fastd_buffer_free(buffer);
 }
