@@ -81,8 +81,8 @@ void fastd_config_method(fastd_peer_group_t *group, const char *name) {
 	*method = fastd_string_stack_dup(name);
 }
 
-/** Configures an interface name or name pattern */
-bool fastd_config_ifname(fastd_peer_t *peer, const char *ifname) {
+/** Configures an interface name or name pattern for a peer, or for a peer group if no peer is given */
+bool fastd_config_ifname(fastd_peer_group_t *group, fastd_peer_t *peer, const char *ifname) {
 	if (strchr(ifname, '/'))
 		return false;
 
@@ -95,7 +95,7 @@ bool fastd_config_ifname(fastd_peer_t *peer, const char *ifname) {
 			return false;
 	}
 
-	char **name = peer ? &peer->ifname : &conf.ifname;
+	char **name = peer ? &peer->ifname : &group->ifname;
 
 	free(*name);
 	*name = fastd_strdup(ifname);
@@ -191,6 +191,7 @@ static void free_peer_group(fastd_peer_group_t *group) {
 	fastd_shell_command_unset(&group->on_establish);
 	fastd_shell_command_unset(&group->on_disestablish);
 
+	free(group->ifname);
 	free(group->name);
 	free(group);
 }
@@ -732,7 +733,6 @@ void fastd_config_release(void) {
 	free(conf.groups);
 #endif
 
-	free(conf.ifname);
 	free(conf.secret);
 	free(conf.protocol_config);
 	free(conf.log_syslog_ident);

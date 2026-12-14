@@ -17,6 +17,7 @@
 #include "config.h"
 #include "fastd.h"
 #include "peer.h"
+#include "peer_group.h"
 #include "polling.h"
 
 #include <sys/ioctl.h>
@@ -478,7 +479,7 @@ void fastd_iface_write(fastd_iface_t *iface, fastd_buffer_t *buffer) {
 }
 
 bool fastd_iface_format_name(char ifname[IFNAMSIZ], const fastd_peer_t *peer) {
-	const char *pattern = conf.ifname;
+	const char *pattern = fastd_peer_group_lookup_peer_attr(peer, ifname);
 
 	if (peer) {
 		if (peer->ifname)
