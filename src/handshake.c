@@ -460,7 +460,7 @@ get_method_by_name(const fastd_string_stack_t *methods, const char *name, size_t
 /** Returns the most appropriate method to negotiate with a peer a handshake was received from */
 const fastd_method_info_t *
 fastd_handshake_get_method_by_name_list(const fastd_peer_t *peer, const fastd_handshake_t *handshake) {
-	const fastd_string_stack_t *methods = *fastd_peer_group_lookup_peer(peer, methods);
+	const fastd_string_stack_t *methods = fastd_peer_group_lookup_peer_attr(peer, methods);
 
 	if (!handshake->records[RECORD_METHOD_LIST].data || !handshake->records[RECORD_METHOD_LIST].length)
 		return NULL;
@@ -490,7 +490,7 @@ fastd_handshake_get_method_by_name(const fastd_peer_t *peer, const fastd_handsha
 	if (!handshake->records[RECORD_METHOD_NAME].data)
 		return NULL;
 
-	const fastd_string_stack_t *methods = *fastd_peer_group_lookup_peer(peer, methods);
+	const fastd_string_stack_t *methods = fastd_peer_group_lookup_peer_attr(peer, methods);
 
 	return get_method_by_name(
 		methods, (const char *)handshake->records[RECORD_METHOD_NAME].data,

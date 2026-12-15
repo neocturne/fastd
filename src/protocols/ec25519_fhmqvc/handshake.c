@@ -289,7 +289,7 @@ static void respond_handshake(
 		return;
 
 	fastd_buffer_t *buffer = fastd_handshake_new_reply(
-		2, fastd_peer_get_mtu(peer), NULL, *fastd_peer_group_lookup_peer(peer, methods),
+		2, fastd_peer_get_mtu(peer), NULL, fastd_peer_group_lookup_peer_attr(peer, methods),
 		4 * RECORD_LEN(PUBLICKEYBYTES) + RECORD_LEN(HASHBYTES));
 
 	fastd_handshake_add(buffer, RECORD_SENDER_KEY, PUBLICKEYBYTES, &conf.protocol_config->key.public);

@@ -44,8 +44,8 @@ struct fastd_peer_group {
 /**
    Looks up an attribute in the peer group tree
 
-   Returns a pointer to the attribute, going up the group tree to the first group
-   where the attribute is not NULL if such a group exists.
+   Returns the peer group, going up the group tree to the first group where the attribute
+   is not NULL if such a group exists.
 
    @param group		the peer group
    @param attr		the name of the member
@@ -59,25 +59,41 @@ struct fastd_peer_group {
 		while (_grp->parent && !_grp->attr)       \
 			_grp = _grp->parent;              \
                                                           \
-		&_grp->attr;                              \
+		_grp;                                     \
 	})
 
 /**
    Looks up an attribute in the peer group tree, for a given peer
 
-   Returns a pointer to the attribute, going up the group tree to the first group
-   where the attribute is not NULL if such a group exists. Uses the default group
-   if no peer is given.
+   Returns the peer group, going up the group tree to the first group where the attribute
+   is not NULL if such a group exists. Uses the default group if no peer is given.
 
    @param peer		the peer
    @param attr		the name of the member
 
    \hideinitializer
  */
-#define fastd_peer_group_lookup_peer(peer, attr)                                              \
-	({                                                                                    \
-		const fastd_peer_t *_peer = (peer);                                           \
-		_peer ? fastd_peer_group_lookup(_peer->group, attr) : &conf.peer_group->attr; \
+#define fastd_peer_group_lookup_peer(peer, attr)                                       \
+	({                                                                             \
+		const fastd_peer_t *_peer = (peer);                                    \
+		_peer ? fastd_peer_group_lookup(_peer->group, attr) : conf.peer_group; \
+	})
+
+/**
+   Looks up an attribute in the peer group tree, for a given peer
+
+   Returns the attribute, going up the group tree to the first group where the attribute
+   is not NULL if such a group exists. Uses the default group if no peer is given.
+
+   @param peer		the peer
+   @param attr		the name of the member
+
+   \hideinitializer
+ */
+#define fastd_peer_group_lookup_peer_attr(peer, attr)                                      \
+	({                                                                                 \
+		const fastd_peer_group_t *_grp = fastd_peer_group_lookup_peer(peer, attr); \
+		_grp ? _grp->attr : NULL;                                                  \
 	})
 
 /**
@@ -92,5 +108,8 @@ struct fastd_peer_group {
 
    \hideinitializer
  */
-#define fastd_peer_group_lookup_peer_shell_command(peer, attr) \
-	container_of(fastd_peer_group_lookup_peer(peer, attr.command), fastd_shell_command_t, command)
+#define fastd_peer_group_lookup_peer_shell_command(peer, attr)                                     \
+	({                                                                                         \
+		const fastd_peer_group_t *_grp = fastd_peer_group_lookup_peer(peer, attr.command); \
+		_grp ? &_grp->attr : NULL;                                                         \
+	})
