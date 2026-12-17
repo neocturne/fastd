@@ -317,7 +317,7 @@ log_level:	TOK_FATAL	{ $$ = LL_FATAL; }
 	;
 
 interface:	TOK_STRING	{
-			if (!fastd_config_ifname(state->peer_group, NULL, $1->str)) {
+			if (!fastd_config_ifname(&state->peer_group->ifname, $1->str)) {
 				fastd_config_error(&@$, state, "invalid interface name");
 				YYERROR;
 			}
@@ -518,7 +518,7 @@ peer_key:	TOK_STRING {
 	;
 
 peer_interface:	TOK_STRING {
-			if (!fastd_config_ifname(NULL, state->peer, $1->str)) {
+			if (!fastd_config_ifname(&state->peer->ifname, $1->str)) {
 				fastd_config_error(&@$, state, "invalid interface name");
 				YYERROR;
 			}

@@ -209,7 +209,7 @@ static void option_mode(const char *arg) {
 
 /** Handles the --interface option */
 static void option_interface(const char *arg) {
-	fastd_config_ifname(conf.peer_group, NULL, arg);
+	fastd_config_ifname(&conf.peer_group->ifname, arg);
 }
 
 /** Handles the --mtu option */

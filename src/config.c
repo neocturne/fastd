@@ -81,8 +81,8 @@ void fastd_config_method(fastd_peer_group_t *group, const char *name) {
 	*method = fastd_string_stack_dup(name);
 }
 
-/** Configures an interface name or name pattern for a peer, or for a peer group if no peer is given */
-bool fastd_config_ifname(fastd_peer_group_t *group, fastd_peer_t *peer, const char *ifname) {
+/** Configures an interface name or name pattern, storing it in \e dest */
+bool fastd_config_ifname(char **dest, const char *ifname) {
 	if (strchr(ifname, '/'))
 		return false;
 
@@ -95,10 +95,8 @@ bool fastd_config_ifname(fastd_peer_group_t *group, fastd_peer_t *peer, const ch
 			return false;
 	}
 
-	char **name = peer ? &peer->ifname : &group->ifname;
-
-	free(*name);
-	*name = fastd_strdup(ifname);
+	free(*dest);
+	*dest = fastd_strdup(ifname);
 
 	return true;
 }
