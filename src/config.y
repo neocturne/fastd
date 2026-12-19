@@ -173,7 +173,6 @@ statement:	peer_group_statement
 	|	TOK_MAC mac ';'
 	|	TOK_LOG log ';'
 	|	TOK_HIDE hide ';'
-	|	TOK_INTERFACE interface ';'
 	|	TOK_BIND bind ';'
 	|	TOK_PACKET TOK_MARK packet_mark ';'
 	|	TOK_MTU mtu ';'
@@ -193,6 +192,7 @@ peer_group_statement:
 		TOK_PEER peer '{' peer_conf '}' peer_after
 	|	TOK_PEER TOK_GROUP peer_group '{' peer_group_config '}' peer_group_after
 	|	TOK_PEER TOK_LIMIT peer_limit ';'
+	|	TOK_INTERFACE interface ';'
 	|	TOK_METHOD method ';'
 	|	TOK_ON TOK_UP on_up ';'
 	|	TOK_ON TOK_DOWN on_down ';'
@@ -317,7 +317,7 @@ log_level:	TOK_FATAL	{ $$ = LL_FATAL; }
 	;
 
 interface:	TOK_STRING	{
-			if (!fastd_config_ifname(NULL, $1->str)) {
+			if (!fastd_config_ifname(&state->peer_group->ifname, $1->str)) {
 				fastd_config_error(&@$, state, "invalid interface name");
 				YYERROR;
 			}
@@ -518,7 +518,7 @@ peer_key:	TOK_STRING {
 	;
 
 peer_interface:	TOK_STRING {
-			if (!fastd_config_ifname(state->peer, $1->str)) {
+			if (!fastd_config_ifname(&state->peer->ifname, $1->str)) {
 				fastd_config_error(&@$, state, "invalid interface name");
 				YYERROR;
 			}

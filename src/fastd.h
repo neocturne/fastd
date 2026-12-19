@@ -212,7 +212,6 @@ struct fastd_config {
 					      any messages on syslog) */
 	char *log_syslog_ident; /**< The identification string for messages sent to syslog (default: "fastd") */
 
-	char *ifname;       /**< The configured interface name */
 	bool iface_persist; /**< Configures if peer-specific interfaces should exist always, or only when there's an
 			       established connection */
 

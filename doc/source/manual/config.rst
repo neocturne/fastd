@@ -145,6 +145,8 @@ Example config:
   * ``%n``: The peer's name
   * ``%k``: The first 16 hex digits of the peer's public key
 
+  May be overridden per peer group in TUN/multi-TAP mode.
+
 | ``log level fatal|error|warn|info|verbose|debug|debug2;``
 
   Sets the default log level, meaning syslog if there is currently a level set for syslog, and stderr
@@ -178,6 +180,7 @@ Example config:
 
   Sets the encryption/authentication method. See the page :doc:`methods` for more information about the supported methods.
   When multiple method statements are given, the first one has the highest preference.
+  May be overridden per peer group.
 
 | ``mode tap|multitap|tun;``
 
@@ -231,7 +234,7 @@ Example config:
   until the commands have finished, while the other commands are executed asynchronously by default. This
   can be changed using the keywords sync and async.
 
-  All commands except pre-up and post-down may be overriden per peer group.
+  All commands except pre-up and post-down may be overridden per peer group.
 
   The following environment variables are set by fastd for all commands:
 
@@ -259,7 +262,7 @@ Example config:
   Verify commands are executed asynchronously by default. This
   can be changed using the keywords sync and async.
 
-  The on-verify command my be put into a peer group to define which peer group unknown peers
+  The on-verify command may be put into a peer group to define which peer group unknown peers
   are added to. This may be used to apply a peer limit only to unknown peers.
 
 | ``packet mark <mark>;``

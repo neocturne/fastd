@@ -29,6 +29,8 @@ struct fastd_peer_group {
 	char *name;                      /**< The group's name; NULL for the root group */
 	fastd_string_stack_t *peer_dirs; /**< List of peer directories which belong to this group */
 
+	char *ifname; /**< The interface name or name pattern for the peers of this group; NULL to use the parent's */
+
 	int max_connections;           /**< The maximum number of connections to allow in this group; -1 for no limit */
 	fastd_string_stack_t *methods; /**< The list of configured method names */
 
